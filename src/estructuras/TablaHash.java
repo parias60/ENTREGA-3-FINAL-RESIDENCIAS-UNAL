@@ -18,7 +18,7 @@ public class TablaHash<K, V> {
         }
     } // FIN CLASE ENTRADA
 
-    private ListaEnlazada<Entrada<K, V>>[] buckets;
+    private ArregloDinamico<ListaEnlazada<Entrada<K, V>>> buckets;
     private int cantidad;
     private static final int CAPACIDAD_INICIAL = 16;
     private static final double FACTOR_CARGA = 0.75;
@@ -32,7 +32,7 @@ public class TablaHash<K, V> {
     private ArregloDinamico<ListaEnlazada<Entrada<K, V>>> crearBuckets(int capacidad) {
        ArregloDinamico< ListaEnlazada<Entrada<K, V>>> nuevoArreglo = new ArregloDinamico<>();
         for (int i = 0; i < capacidad; i++) {
-            nuevoArreglo.agregar(new ListaEnlazada());
+            nuevoArreglo.agregar(new ListaEnlazada<>());
         }
         return nuevoArreglo;
     }
@@ -122,8 +122,8 @@ public class TablaHash<K, V> {
     }
 
     private Entrada<K, V> buscarEntrada(K clave) {
-        int indice = indiceDe(clave, buckets.length);
-        ListaEnlazada<Entrada<K, V>> lista = buckets.obtener[indice];
+        int indice = indiceDe(clave, buckets.tamano());
+        ListaEnlazada<Entrada<K, V>> lista = buckets.obtener(indice);
         ListaEnlazada.Nodo<Entrada<K, V>> actual = lista.getCabeza();
 
         while (actual != null) {
@@ -138,7 +138,7 @@ public class TablaHash<K, V> {
 
     private void redimensionar() {
         int nuevaCapacidad = buckets.tamano() * 2;
-        ListaEnlazada<Entrada<K, V>>[] anteriores = buckets;
+        ArregloDinamico<ListaEnlazada<Entrada<K, V>>> anteriores = buckets;
         buckets = crearBuckets(nuevaCapacidad);
         cantidad = 0;
 
