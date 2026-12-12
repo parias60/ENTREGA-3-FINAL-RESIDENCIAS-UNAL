@@ -8,6 +8,21 @@ package estructuras;
  *
  * @author danie
  */
-public class ListaEnlazada {
+public class ListaEnlazada<T> {
+    public static class Nodo<T>{
+        private T dato;
+        private Nodo<T> siguiente;
+        private int tamano;
+        private Nodo<T> cabeza;
+        private Nodo<T> cola;
+        
+        
+        public Nodo(T dato){
+            this.dato = dato;
+            siguiente = null;
+        }
+        
+        
+    }
     
 }
