@@ -8,6 +8,15 @@ package estructuras;
  *
  * @author danie
  */
-public class TablaHash {
+public class TablaHash<K,V> {
+        private static class Entrada<K,V>{
+            public final K clave;
+            public V valor;
+            
+            private Entrada(K clave, V valor){
+                this.clave = clave;
+                this.valor = valor;
+            }
+        }//FIN CLASE ENTRADA
     
 }
