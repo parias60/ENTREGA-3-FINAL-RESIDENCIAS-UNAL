@@ -8,6 +8,7 @@ package estructuras;
  *
  * @author danie
  */
-public class ArregloDinamico {
-    
+public class ArregloDinamico<T> {
+    public ArregloDinamico(){
+    }
 }
