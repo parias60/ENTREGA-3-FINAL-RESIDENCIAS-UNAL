@@ -6,20 +6,23 @@ import logica.Asignacion;
 
 /**
  * Ventana principal de la aplicación (JFrame).
- * Solo se encarga de armar la ventana, crear los paneles y coordinarlos
- * mediante refrescarTodo(); la lógica de cada formulario vive en su propio panel.
- * Responsable: P4
  */
 public class VentanaPrincipal extends JFrame {
 
     private Asignacion asignacion;
     private JTabbedPane pestanas;
+    private PanelRegistro panelRegistro;
+    private PanelAsignacion panelAsignacion;
 
     public VentanaPrincipal(Asignacion asignacion) {
         super("Residencias UNAL - Asignación de cupos");
         this.asignacion = asignacion;
 
+        panelRegistro = new PanelRegistro(asignacion, this);
+        panelAsignacion = new PanelAsignacion(asignacion, this);
+
         pestanas = new JTabbedPane();
+        pestanas.addTab("Registro", panelRegistro);
         add(pestanas);
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -29,5 +32,6 @@ public class VentanaPrincipal extends JFrame {
 
     /** Se completa a medida que se agregan los paneles. */
     public void refrescarTodo() {
+        panelAsignacion.actualizarEtiquetaCupos();
     }
 }

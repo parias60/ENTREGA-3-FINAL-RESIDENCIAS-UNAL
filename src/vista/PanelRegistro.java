@@ -14,7 +14,7 @@ import logica.Asignacion;
 
 /**
  * Formulario para registrar estudiantes (ID, nombre completo, puntaje) con validaciones
- */
+ */ 
 public class PanelRegistro extends JPanel {
 
     private Asignacion asignacion;
