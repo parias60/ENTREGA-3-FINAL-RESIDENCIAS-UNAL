@@ -35,7 +35,7 @@ public class ResidenciasUNAL_ENTREGA3 {
      * @return los cupos ingresados, o -1 si el usuario cancela.
      */
     private static int pedirCupos() {
-        String mensaje = "Ingrese la cantidad de cupos disponibles:";
+        String mensaje = "Ingrese la cantidad de cupos disponibles(LUEGO PUEDE MODIFICAR LA CIRFRA):";
         while (true) {
             String entrada = JOptionPane.showInputDialog(null, mensaje,
                     "Residencias UNAL", JOptionPane.QUESTION_MESSAGE);
