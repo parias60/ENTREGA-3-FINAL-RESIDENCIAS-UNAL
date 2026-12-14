@@ -1,20 +1,56 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package residenciasunal_entrega3;
 
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+import logica.Asignacion;
+import vista.VentanaPrincipal;
+
 /**
- *
- * @author danie
+ * Punto de entrada: crea Asignacion, pide los cupos iniciales (con validación)
+ * y abre la ventana principal.
  */
 public class ResidenciasUNAL_ENTREGA3 {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception ex) {
+            // Si falla se usa el aspecto por defecto de Swing
+        }
+
+        Asignacion asignacion = new Asignacion();
+
+        int cupos = pedirCupos();
+        if (cupos < 0) {
+            return; // el usuario canceló: se cierra el programa sin abrir la ventana
+        }
+        asignacion.configurarCupos(cupos);
+
+        SwingUtilities.invokeLater(() -> new VentanaPrincipal(asignacion).setVisible(true));
     }
-    
+
+    /**
+     * Pide los cupos en un JOptionPane hasta recibir un entero >= 0.
+     * @return los cupos ingresados, o -1 si el usuario cancela.
+     */
+    private static int pedirCupos() {
+        String mensaje = "Ingrese la cantidad de cupos disponibles:";
+        while (true) {
+            String entrada = JOptionPane.showInputDialog(null, mensaje,
+                    "Residencias UNAL", JOptionPane.QUESTION_MESSAGE);
+            if (entrada == null) {
+                return -1;
+            }
+            try {
+                int cupos = Integer.parseInt(entrada.trim());
+                if (cupos >= 0) {
+                    return cupos;
+                }
+                mensaje = "Los cupos no pueden ser negativos.\nIngrese la cantidad de cupos disponibles:";
+            } catch (NumberFormatException ex) {
+                mensaje = "\"" + entrada.trim() + "\" no es un número entero.\nIngrese la cantidad de cupos disponibles:";
+            }
+        }
+    }
 }
